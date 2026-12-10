@@ -6,7 +6,7 @@ subtitle: # e.g. your role, affiliation or a short tagline
 
 profile:
   align: right
-  image: prof_pic.jpg # replace assets/img/prof_pic.jpg with your own photo
+  image: prof_pic.jpeg # your photo, in assets/img/
   image_circular: true # crops the image to make it circular
 
 selected_papers: false # set to true to list papers marked as "selected={true}" in _bibliography/papers.bib

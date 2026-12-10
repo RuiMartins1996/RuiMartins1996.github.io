@@ -8,7 +8,7 @@ Source for [ruimartins1996.github.io](https://ruimartins1996.github.io), built w
 | --- | --- |
 | Name, site title, description | `_config.yml` |
 | Home page bio | `_pages/about.md` |
-| Profile photo | `assets/img/prof_pic.jpg` |
+| Profile photo | `assets/img/prof_pic.jpeg` |
 | Social links | `_data/socials.yml` |
 | Blog posts | `_posts/YYYY-MM-DD-title.md` |
 | Projects | `_projects/` |
