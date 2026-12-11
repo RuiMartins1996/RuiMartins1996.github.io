@@ -5,14 +5,17 @@
 #   description:  a sentence or two about it (required)
 #   image:        picture to show, a path under assets/img/, e.g. eit_mesh.png
 #   video:        video to show instead of a picture, a path under assets/video/, e.g. simulation.mp4
+#   video_loop:   true to play the video silently on a loop, like a GIF (good for short clips);
+#                 without it the video shows play controls
 #   url:          optional link for the title, e.g. a page of its own later on
 # With neither image nor video, the row shows a placeholder box.
 
-- title: Project one
-  description: A one-line description of the project, what it is and why it matters.
+- title: Magnetic detection EIT solver
+  description: The first open-source implementation of magnetic detection electrical impedance tomography (mdEIT), built as an extension to EIDORS, the standard EIT toolbox. It computes the mdEIT sensitivity matrix efficiently with the adjoint method, which makes large-scale problems practical.
+  video: ernie_animation.mp4
+  video_loop: true
+  url: https://github.com/RuiMartins1996/MDEIT-using-Matlab
 
-- title: Project two
-  description: A one-line description of the project, what it is and why it matters.
-
-- title: Project three
-  description: A one-line description of the project, what it is and why it matters.
+- title: "VectorizedAdjoint: ODE sensitivity analysis in C++"
+  description: A C++ library for discrete adjoint sensitivity analysis of ODE systems solved with explicit adaptive Runge-Kutta methods. It combines automatic adjoint differentiation with SIMD vectorization to speed up the computation. Published in Applied Mathematics and Computation (2026).
+  url: https://github.com/RuiMartins1996/VectorizedAdjoint

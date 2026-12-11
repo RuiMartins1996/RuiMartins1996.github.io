@@ -76,7 +76,29 @@ layout: default
     <!-- Social -->
     {% if page.social %}
       <div class="social">
-        <div class="contact-icons">{% social_links %}</div>
+        {% comment %}
+          Site override: the email icon copies the address on click (al_email_protect, protect_email in
+          _config.yml) instead of opening a mail app. The address is page.contact_email in about.md, not
+          _data/socials.yml, which would render it as a plain mailto link. It is emitted in two halves so the
+          page source never contains it whole.
+        {% endcomment %}
+        <div class="contact-icons">
+          {%- social_links -%}
+          {%- if page.contact_email -%}
+            {%- assign email_local = page.contact_email | split: '@' | first -%}
+            {%- assign email_domain = page.contact_email | split: '@' | last %}
+            <a
+              href="#"
+              class="al-email-protect"
+              data-eu="{{ email_local | escape }}"
+              data-ed="{{ email_domain | escape }}"
+              title="Copy email address"
+              aria-label="Copy email address"
+            >
+              <i class="fa-solid fa-envelope"></i>
+            </a>
+          {%- endif -%}
+        </div>
 
         <div class="contact-note">{{ site.contact_note }}</div>
       </div>

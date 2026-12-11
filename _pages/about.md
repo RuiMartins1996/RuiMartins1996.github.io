@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: # e.g. your role, affiliation or a short tagline
+subtitle: PhD candidate in applied mathematics · adjoint methods and sensitivity analysis, from ODEs to large-scale inverse problems
 
 profile:
   align: right
@@ -11,6 +11,7 @@ profile:
 
 selected_papers: true # set to true to list papers marked as "selected={true}" in _bibliography/papers.bib
 social: true # includes social icons at the bottom of the page (edit _data/socials.yml)
+contact_email: rui.carlos.andrade.martins@gmail.com # envelope icon after the social icons; clicking copies the address
 
 announcements:
   enabled: false # set to true to show news items from the `_news` folder
@@ -35,3 +36,12 @@ My personal interests are video games, horror movies and playing the guitar, in 
 <!-- Projects are listed in _data/projects.yml: edit that file to change titles and descriptions or to add a picture or video. -->
 
 {% include project_rows.liquid %}
+
+## skills
+
+- **Languages:** C++, MATLAB, Python
+- **Numerical methods:** finite element methods, adjoint sensitivity analysis, automatic differentiation, adaptive Runge–Kutta methods, PDE-constrained optimization, inverse problems (EIT, mdEIT)
+- **Performance:** SIMD vectorization
+- **Libraries:** PETSc (solvers, and its DMPlex/PetscFE finite element tools), Boost.Odeint, AADC, EIDORS
+- **Meshing:** Gmsh, Netgen
+- **Tools:** CMake, GoogleTest, Git, Linux

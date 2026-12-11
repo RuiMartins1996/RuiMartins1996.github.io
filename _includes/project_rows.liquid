@@ -15,6 +15,11 @@
   .project-row figure {
     margin-bottom: 0;
   }
+  .project-row video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
   .project-media-placeholder {
     aspect-ratio: 16 / 9;
     display: flex;
@@ -32,8 +37,23 @@
     <div class="row project-row mb-4">
       <div class="col-sm-5 mb-3 mb-sm-0">
         {% if project.video %}
-          {% assign video_path = 'assets/video/' | append: project.video %}
-          {% include video.liquid path=video_path class="img-fluid rounded" controls=true muted=true alt=project.title %}
+          {% comment %}
+            Own <video> tag rather than the theme's video.liquid, which cannot emit playsinline: without it,
+            iPhones refuse to autoplay a looping clip inside the page.
+          {% endcomment %}
+          {% assign video_path = 'assets/video/' | append: project.video | relative_url %}
+          <figure>
+            <video
+              src="{{ video_path }}"
+              class="rounded"
+              aria-label="{{ project.title | escape }}"
+              {% if project.video_loop %}
+                autoplay loop muted playsinline
+              {% else %}
+                controls muted preload="metadata"
+              {% endif %}
+            ></video>
+          </figure>
         {% elsif project.image %}
           {% assign image_path = 'assets/img/' | append: project.image %}
           {% include figure.liquid path=image_path class="img-fluid rounded" sizes="(min-width: 576px) 40vw, 95vw" alt=project.title zoomable=true %}
