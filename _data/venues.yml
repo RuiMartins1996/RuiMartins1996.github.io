@@ -7,3 +7,7 @@
 
 "Vision":
   color: "#009f36"
+
+"AMC":
+  url: https://www.sciencedirect.com/journal/applied-mathematics-and-computation
+  color: "#e9711c"
