@@ -29,3 +29,9 @@ I'm a Physics MSc and a PhD candidate in applied mathematics, focusing on sensit
 I'm interested in numerical methods for differential equations and nonlinear constrained/unconstrained optimization.
 
 My personal interests are video games, horror movies and playing the guitar, in no particular order.
+
+## projects
+
+<!-- Projects are listed in _data/projects.yml: edit that file to change titles and descriptions or to add a picture or video. -->
+
+{% include project_rows.liquid %}

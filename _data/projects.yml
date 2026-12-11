@@ -1,0 +1,18 @@
+# Projects shown in the "projects" section of the home page (rendered by _includes/project_rows.liquid).
+#
+# Fields for each project:
+#   title:        project name (required)
+#   description:  a sentence or two about it (required)
+#   image:        picture to show, a path under assets/img/, e.g. eit_mesh.png
+#   video:        video to show instead of a picture, a path under assets/video/, e.g. simulation.mp4
+#   url:          optional link for the title, e.g. a page of its own later on
+# With neither image nor video, the row shows a placeholder box.
+
+- title: Project one
+  description: A one-line description of the project, what it is and why it matters.
+
+- title: Project two
+  description: A one-line description of the project, what it is and why it matters.
+
+- title: Project three
+  description: A one-line description of the project, what it is and why it matters.

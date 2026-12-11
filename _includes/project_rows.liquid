@@ -1,0 +1,56 @@
+{% comment %}
+  Site include: one row per project in _data/projects.yml, media on the left, text on the right
+  (stacked on narrow screens). Used by the projects section of _pages/about.md.
+{% endcomment %}
+<style>
+  /* Start the section below the floated profile photo, so every row gets the full width. */
+  h2#projects,
+  .projects-list {
+    clear: both;
+  }
+  .project-row .project-title {
+    font-size: 1.15rem;
+    margin-top: 0;
+  }
+  .project-row figure {
+    margin-bottom: 0;
+  }
+  .project-media-placeholder {
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed var(--global-divider-color);
+    border-radius: 0.375rem;
+    color: var(--global-text-color-light);
+    font-size: 0.9rem;
+  }
+</style>
+
+<div class="projects-list">
+  {% for project in site.data.projects %}
+    <div class="row project-row mb-4">
+      <div class="col-sm-5 mb-3 mb-sm-0">
+        {% if project.video %}
+          {% assign video_path = 'assets/video/' | append: project.video %}
+          {% include video.liquid path=video_path class="img-fluid rounded" controls=true muted=true alt=project.title %}
+        {% elsif project.image %}
+          {% assign image_path = 'assets/img/' | append: project.image %}
+          {% include figure.liquid path=image_path class="img-fluid rounded" sizes="(min-width: 576px) 40vw, 95vw" alt=project.title zoomable=true %}
+        {% else %}
+          <div class="project-media-placeholder" aria-hidden="true">image or video</div>
+        {% endif %}
+      </div>
+      <div class="col-sm-7">
+        <h3 class="project-title">
+          {% if project.url %}
+            <a href="{% if project.url contains '://' %}{{ project.url }}{% else %}{{ project.url | relative_url }}{% endif %}">{{ project.title }}</a>
+          {% else %}
+            {{ project.title }}
+          {% endif %}
+        </h3>
+        <p>{{ project.description }}</p>
+      </div>
+    </div>
+  {% endfor %}
+</div>
