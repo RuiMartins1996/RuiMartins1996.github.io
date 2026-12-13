@@ -1,0 +1,39 @@
+{% comment %}
+  Site include: the entries in _data/tooling.yml (languages, libraries, software) as a grid of tiles (icon
+  above name), at the top of the skills section in _pages/about.md. Styles (.lang-*) are in _layouts/about.liquid. Icons live in
+  assets/icons/ (not assets/img/, so the image plugin doesn't make resized copies of them).
+{% endcomment %}
+<div class="lang-grid">
+  {% for lang in site.data.tooling %}
+    {% assign icon_file = lang.icon | strip %}
+    <div class="lang-tile" title="{{ lang.name | escape }}">
+      {% assign icon_dark_file = lang.icon_dark | strip %}
+      {% assign fa_classes = lang.fa_icon | strip %}
+      {% if fa_classes != '' %}
+        <i class="lang-icon lang-icon--fa {{ fa_classes }}" aria-hidden="true"></i>
+      {% elsif icon_file != '' %}
+        <img
+          class="lang-icon{% if icon_dark_file != '' %} lang-icon--light-only{% endif %}"
+          src="{{ 'assets/icons/' | append: icon_file | relative_url }}"
+          alt=""
+          width="48"
+          height="48"
+          loading="lazy"
+        >
+        {% if icon_dark_file != '' %}
+          <img
+            class="lang-icon lang-icon--dark-only"
+            src="{{ 'assets/icons/' | append: icon_dark_file | relative_url }}"
+            alt=""
+            width="48"
+            height="48"
+            loading="lazy"
+          >
+        {% endif %}
+      {% else %}
+        <span class="lang-icon lang-icon--placeholder" aria-hidden="true"></span>
+      {% endif %}
+      <span class="lang-name">{{ lang.name }}</span>
+    </div>
+  {% endfor %}
+</div>

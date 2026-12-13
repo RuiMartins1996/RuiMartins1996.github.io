@@ -1,0 +1,18 @@
+# Favourites shown as balls in the little physics box below the "about me" text (rendered by
+# _includes/favourites_box.liquid, animated by assets/js/favourites.js with Matter.js). Visitors can grab
+# and throw the balls; hovering over one (or tapping it on a phone) shows its name.
+#
+# Fields:
+#   name:   shown when hovering over the ball, e.g. "The Thing (1982)" (required)
+#   image:  picture file in assets/favourites/ (not assets/img/), e.g. the_thing.jpg. Square, at least
+#           128x128 px; it's cropped to a circle and shown about 64 px across. Without it, the ball is a
+#           dashed circle with the name's initials.
+
+- name: The Thing (1982)
+  image: the_thing.png
+
+- name: Led Zeppelin
+  image: led_zep.png
+
+- name: Slay the Spire
+  image: sts2_merchant.png

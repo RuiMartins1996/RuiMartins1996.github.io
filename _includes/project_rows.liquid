@@ -8,6 +8,29 @@
   .projects-list {
     clear: both;
   }
+  /* Own layout rules: the theme's Tailwind build only ships the grid columns it uses itself
+     (no col-sm-5 / col-sm-7), so the rows don't rely on grid classes. Media 5/12, text 7/12,
+     stacked below 576px. */
+  .project-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  @media (min-width: 576px) {
+    .project-row {
+      flex-direction: row;
+      gap: 1.5rem;
+    }
+    .project-media {
+      flex: 0 0 41.6667%;
+      max-width: 41.6667%;
+    }
+    .project-text {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+  }
   .project-row .project-title {
     font-size: 1.15rem;
     margin-top: 0;
@@ -34,8 +57,8 @@
 
 <div class="projects-list">
   {% for project in site.data.projects %}
-    <div class="row project-row mb-4">
-      <div class="col-sm-5 mb-3 mb-sm-0">
+    <div class="project-row">
+      <div class="project-media">
         {% if project.video %}
           {% comment %}
             Own <video> tag rather than the theme's video.liquid, which cannot emit playsinline: without it,
@@ -61,7 +84,7 @@
           <div class="project-media-placeholder" aria-hidden="true">image or video</div>
         {% endif %}
       </div>
-      <div class="col-sm-7">
+      <div class="project-text">
         <h3 class="project-title">
           {% if project.url %}
             <a href="{% if project.url contains '://' %}{{ project.url }}{% else %}{{ project.url | relative_url }}{% endif %}">{{ project.title }}</a>

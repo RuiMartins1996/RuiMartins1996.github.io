@@ -2,12 +2,21 @@
 layout: about
 title: about
 permalink: /
-subtitle: PhD candidate in applied mathematics · adjoint methods and sensitivity analysis, from ODEs to large-scale inverse problems
+banner_image: # picture behind the name: a file in assets/img/, 2400x800 px JPG under ~400 KB; empty shows a placeholder gradient
+subtitle: PhD candidate in applied mathematics | adjoint methods and sensitivity analysis, from ODEs to large-scale inverse problems
+
+about_heading: about me # title of the first section (bio and photo)
 
 profile:
   align: right
   image: prof_pic.jpeg # your photo, in assets/img/
-  image_circular: true # crops the image to make it circular
+  width: 25% # photo width on computers, as a share of the page's content column (25% was the previous size); phones always use 60%
+  image_circular: false # true crops the photo round; false keeps it a rectangle with slightly rounded corners
+  more_info: > # caption under the photo, one <p> per line
+    <p>PhD candidate</p>
+    <p>Applied Mathematics</p>
+    <p>University of Aveiro</p>
+    <p>Aveiro, Portugal</p>
 
 selected_papers: true # set to true to list papers marked as "selected={true}" in _bibliography/papers.bib
 social: true # includes social icons at the bottom of the page (edit _data/socials.yml)
@@ -27,9 +36,11 @@ announcements:
 <!-- Replace this paragraph with a short bio: who you are, what you work on, and what you're interested in. -->
 I'm a Physics MSc and a PhD candidate in applied mathematics, focusing on sensitivity analysis of differential equations and PDE-constrained optimization applied to inverse problems, in specific Electrical Impedance Tomography.
 
-I'm interested in numerical methods for differential equations and nonlinear constrained/unconstrained optimization.
+I'm interested in numerical methods for differential equations and numerical nonlinear optimization.
 
 My personal interests are video games, horror movies and playing the guitar, in no particular order.
+
+{% include favourites_box.liquid %}
 
 ## projects
 
@@ -39,9 +50,10 @@ My personal interests are video games, horror movies and playing the guitar, in 
 
 ## skills
 
-- **Languages:** C++, MATLAB, Python
-- **Numerical methods:** finite element methods, adjoint sensitivity analysis, automatic differentiation, adaptive Runge–Kutta methods, PDE-constrained optimization, inverse problems (EIT, mdEIT)
-- **Performance:** SIMD vectorization
-- **Libraries:** PETSc (solvers, and its DMPlex/PetscFE finite element tools), Boost.Odeint, AADC, EIDORS
-- **Meshing:** Gmsh, Netgen
-- **Tools:** CMake, GoogleTest, Git, Linux
+**Programming languages and tooling**
+
+{% include tooling_tiles.liquid %}
+
+**Numerical methods**
+
+{% include skill_chips.liquid %}

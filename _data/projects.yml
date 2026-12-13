@@ -11,7 +11,7 @@
 # With neither image nor video, the row shows a placeholder box.
 
 - title: Magnetic detection EIT solver
-  description: The first open-source implementation of magnetic detection electrical impedance tomography (mdEIT), built as an extension to EIDORS, the standard EIT toolbox. It computes the mdEIT sensitivity matrix efficiently with the adjoint method, which makes large-scale problems practical.
+  description: An open-source implementation of magnetic detection electrical impedance tomography (mdEIT), built as an extension to EIDORS, the standard EIT toolbox. It computes the mdEIT sensitivity matrix efficiently with the adjoint method, which makes large-scale problems practical.
   video: ernie_animation.mp4
   video_loop: true
   url: https://github.com/RuiMartins1996/MDEIT-using-Matlab
@@ -19,3 +19,9 @@
 - title: "VectorizedAdjoint: ODE sensitivity analysis in C++"
   description: A C++ library for discrete adjoint sensitivity analysis of ODE systems solved with explicit adaptive Runge-Kutta methods. It combines automatic adjoint differentiation with SIMD vectorization to speed up the computation. Published in Applied Mathematics and Computation (2026).
   url: https://github.com/RuiMartins1996/VectorizedAdjoint
+
+- title: "DG method with adaptive mesh refinement for time-domain Maxwell's equations"
+  description: A MATLAB implementation of the discontinuous Galerkin method and quad-tree based adaptive mesh refinement for solving time-domain 2D Maxwell's equations with uni-axial perfectly matched layer boundary conditions.
+  video: ernie_animation.mp4
+  video_loop: true
+

@@ -1,0 +1,21 @@
+{%- comment -%}
+  The favourites physics box below the "about me" text: one ball per entry in _data/favourites.yml.
+  Without JavaScript the balls sit in a row on the floor (inline left/bottom); assets/js/favourites.js
+  clears that and positions them from the Matter.js simulation. Styles (.fav-*) are in
+  _layouts/about.liquid. Output has no blank lines, so Markdown leaves it as one HTML block.
+{%- endcomment -%}
+<div class="fav-box" data-fav-box>
+{%- for fav in site.data.favourites %}
+  {%- assign fav_image = fav.image | strip -%}
+  {%- assign fav_words = fav.name | split: ' ' -%}
+  {%- capture fav_initials -%}{{ fav_words[0] | slice: 0 }}{{ fav_words[1] | slice: 0 }}{%- endcapture %}
+  <div class="fav-ball" data-name="{{ fav.name | escape }}" tabindex="0" style="left: {{ forloop.index0 | times: 76 }}px; bottom: 0;">
+    {%- if fav_image != '' %}
+    <img class="fav-ball__pic" src="{{ 'assets/favourites/' | append: fav_image | relative_url }}" alt="{{ fav.name | escape }}" draggable="false">
+    {%- else %}
+    <span class="fav-ball__pic fav-ball__pic--placeholder" aria-label="{{ fav.name | escape }}">{{ fav_initials | upcase }}</span>
+    {%- endif %}
+    <span class="fav-ball__label" aria-hidden="true">{{ fav.name | escape }}</span>
+  </div>
+{%- endfor %}
+</div>

@@ -1,0 +1,11 @@
+# Numerical methods shown as "chips" (small rounded labels) under "Numerical methods" in the skills
+# section (rendered by _includes/skill_chips.liquid). One line per method; the chips wrap onto new
+# lines as the list grows.
+
+- finite element methods
+- discontinuous Galerkin methods
+- adaptive mesh refinement
+- adjoint sensitivity analysis
+- automatic differentiation
+- adaptive Runge–Kutta methods
+- nonlinear optimization

@@ -1,0 +1,10 @@
+{%- comment -%}
+  Renders the methods in _data/numerical_methods.yml as a row of chips (small rounded labels) that
+  wraps onto new lines, in the skills section of the home page. Styles (.skill-chip*) are in
+  _layouts/about.liquid. Output has no blank lines, so Markdown leaves it as one HTML block.
+{%- endcomment -%}
+<ul class="skill-chips">
+{%- for method in site.data.numerical_methods %}
+  <li class="skill-chip">{{ method }}</li>
+{%- endfor %}
+</ul>

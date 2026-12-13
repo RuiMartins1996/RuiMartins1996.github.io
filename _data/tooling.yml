@@ -1,0 +1,52 @@
+# Programming languages and tools (libraries, software) shown as a grid of icon tiles at the top of the
+# skills section, under "Programming languages and tooling" (rendered by _includes/tooling_tiles.liquid).
+# Tiles fill each row as far as the width allows and wrap onto new rows, so just keep adding entries.
+#
+# Fields:
+#   name:  name shown under the icon (required)
+#   icon:  icon file in assets/icons/, e.g. cpp_logo.png. Square works best; SVG preferred, or PNG at
+#          least 96x96 px (no need for much more: it's shown at 48x48 px, and big files slow the page),
+#          on a transparent background; it must stay visible on a dark background (dark mode).
+#          Without it, a dashed placeholder box shows.
+#   fa_icon:  instead of an icon file, a Font Awesome icon by its classes, e.g. fa-solid fa-square-check
+#          (see fontawesome.com/icons, free set). It takes the text colour, so it suits both modes.
+#   icon_dark:  optional second icon for dark mode (e.g. a white logo); with it, `icon` is used in
+#          light mode only. For logos that are black or very dark.
+
+- name: C++
+  icon: cpp_logo.png
+
+- name: C
+  icon: c_logo.png
+
+- name: MATLAB
+  icon: matlab_logo.png
+
+- name: Python
+  icon: python_logo.png
+
+- name: PETSc
+  icon: petsc_logo.png
+
+- name: LaTeX
+  icon: LaTeX_logo.png
+  icon_dark: LaTeX_logo_white.png
+
+- name: boost::numeric
+  icon: boost_logo.png
+
+- name: EIDORS
+  icon: eidors_logo_v2.png
+
+- name: CMake
+  icon: CMake.png
+
+- name: GoogleTest
+  fa_icon: fa-solid fa-square-check # GoogleTest has no logo of its own
+
+- name: GitHub
+  icon: GitHub_Invertocat_Black.png
+  icon_dark: GitHub_Invertocat_White.png
+
+- name: Gmsh
+  icon: gmsh_logo.png

@@ -2,21 +2,299 @@
 layout: default
 ---
 <div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
+  {% comment %}
+    Site override: full-width banner behind the name and tagline (design: specs/2026-12-13-header-banner-design.md
+    in the parent folder). The picture is page.banner_image (a file in assets/img/) under a 50% black overlay;
+    without one, a dark theme-colour gradient stands in. Picture spec: 2400 x 800 px, JPG, under ~400 KB,
+    important part in the middle 45% of the height and middle 55% of the width.
+  {% endcomment %}
+  <style>
+    /* The banner is 100vw wide, which includes the vertical scrollbar on Windows; clip that sliver
+       instead of letting it cause a horizontal scrollbar. clip (unlike hidden) keeps the fixed navbar working. */
+    html,
+    body {
+      overflow-x: clip;
+    }
+    .home-banner {
+      position: relative;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      /* Cancel the main container's mt-5 (3rem) so the banner sits flush under the fixed navbar. */
+      margin-top: -3rem;
+      margin-bottom: 2rem;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      background-color: #111;
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+    }
+    .home-banner--placeholder {
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        linear-gradient(120deg, var(--global-theme-color), #000 85%);
+    }
+    .home-banner__inner {
+      padding-top: 1.5rem;
+      padding-bottom: 1.5rem;
+    }
+    /* The theme colours the bold first name separately; force everything in the banner white. */
+    .home-banner .post-title,
+    .home-banner .post-title *,
+    .home-banner .desc {
+      color: #fff !important;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+    .home-banner .desc {
+      margin-bottom: 0;
+      opacity: 0.92;
+    }
+    @media (min-width: 576px) {
+      .home-banner {
+        min-height: 300px;
+      }
+    }
+    /* Profile photo: a rectangle with slightly rounded corners (image_circular: false in about.md), its top
+       level with the first line of the bio, and a caption below it (profile.more_info) for position and
+       location. Width from profile.width in about.md (default 25%, the theme's is 30%). */
+    .post article .profile figure {
+      margin: 0;
+    }
+    .post article .profile img {
+      border-radius: 0.5rem;
+    }
+    .post article .profile .more-info {
+      margin-top: 0.6rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      text-align: center;
+      color: var(--global-text-color-light);
+    }
+    .post article .profile .more-info p {
+      display: block;
+      margin: 0;
+    }
+    .post article .clearfix > p:first-child {
+      margin-top: 0;
+    }
+    @media (max-width: 575.98px) {
+      /* On phones: a centred photo, not one filling the whole screen width. */
+      .post article .profile {
+        float: none !important;
+        width: 60%;
+        margin: 0 auto 1.25rem;
+      }
+    }
+    @media (min-width: 576px) {
+      .post article .profile {
+        /* profile.width in about.md, as a share of the content column; 25% if unset. */
+        width: var(--profile-width, 25%);
+        /* Room between the caption and the next section's divider (the divider's own margin is
+           swallowed when its heading clears the floated photo). */
+        margin-bottom: 1.5rem;
+      }
+    }
+    /* "Programming languages and tooling" tiles at the top of the skills section
+       (_includes/tooling_tiles.liquid): tiles in centred rows that wrap onto new rows as entries are added, 48 px icon above the name, or a dashed placeholder box when a language has no icon yet. */
+    .lang-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: 0.75rem 0 1.5rem;
+    }
+    .lang-tile {
+      /* At least 112 px wide, wider when the name needs it: names stay on one line, and tiles that
+         don't fit on a row move down to the next. */
+      flex: 0 0 auto;
+      min-width: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 0.5rem 0.7rem;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 0.5rem;
+    }
+    .lang-icon {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+    /* Entries with icon_dark: the light-mode icon (icon) and the dark-mode one (icon_dark) swap with the theme. */
+    .lang-icon--dark-only {
+      display: none;
+    }
+    html[data-theme="dark"] .lang-icon--dark-only {
+      display: block;
+    }
+    html[data-theme="dark"] .lang-icon--light-only {
+      display: none;
+    }
+    /* Entries with fa_icon: a Font Awesome glyph in the 48 px icon box, in the text colour. */
+    .lang-icon--fa {
+      display: block;
+      font-size: 40px;
+      line-height: 48px;
+      text-align: center;
+      color: var(--global-text-color);
+    }
+    .lang-icon--placeholder {
+      display: block;
+      border: 1.5px dashed var(--global-divider-color);
+      border-radius: 6px;
+    }
+    .lang-name {
+      font-size: 0.9rem;
+      line-height: 1.2;
+      text-align: center;
+      white-space: nowrap;
+    }
+    /* Numerical-methods chips in the skills section (_includes/skill_chips.liquid): small rounded labels
+       bordered like the tiles, in rows that wrap; a chip's text stays on one line. */
+    .skill-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      list-style: none;
+      padding: 0;
+      margin: 0.75rem 0 1.5rem;
+    }
+    .skill-chip {
+      border: 1px solid var(--global-divider-color);
+      border-radius: 999px;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.9rem;
+      line-height: 1.3;
+      white-space: nowrap;
+      margin: 0;
+    }
+    /* Favourites physics box below the bio (_includes/favourites_box.liquid, assets/js/favourites.js).
+       overflow: hidden makes it sit beside the floated photo; favourites.js sets its height on computers
+       (down to the bottom of the photo caption). Touches on empty space scroll the page (pan-y); touches
+       on a ball grab it (touch-action: none). */
+    .fav-box {
+      position: relative;
+      overflow: hidden;
+      height: 160px;
+      margin: 0.5rem 0 1rem;
+      touch-action: pan-y;
+    }
+    .fav-ball {
+      position: absolute;
+      top: auto;
+      width: 64px;
+      height: 64px;
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      outline: none;
+    }
+    .fav-box.is-live .fav-ball {
+      left: 0;
+      top: 0;
+    }
+    .fav-ball.is-grabbing {
+      cursor: grabbing;
+    }
+    .fav-ball__pic {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .fav-ball:focus-visible .fav-ball__pic {
+      box-shadow: 0 0 0 2px var(--global-theme-color);
+    }
+    .fav-ball__pic--placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px dashed var(--global-divider-color);
+      color: var(--global-text-color-light, var(--global-text-color));
+      font-size: 0.9rem;
+    }
+    .fav-ball__label {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 6px);
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-size: 0.8rem;
+      line-height: 1.2;
+      padding: 0.2rem 0.5rem;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 0.35rem;
+      background: var(--global-bg-color);
+      color: var(--global-text-color);
+      pointer-events: none;
+      visibility: hidden;
+      z-index: 1;
+    }
+    .fav-ball:hover .fav-ball__label,
+    .fav-ball:focus-visible .fav-ball__label,
+    .fav-ball.is-labelled .fav-ball__label {
+      visibility: visible;
+    }
+    @media (max-width: 575.98px) {
+      .fav-box {
+        height: 180px;
+      }
+    }
+    /* Section separation: every section heading after the first ("about me") gets a thin rule above it.
+       Section headings are the h2s in the article: about me, projects, skills (Markdown in about.md) and
+       selected publications (this layout); project titles are h3s and are unaffected. */
+    .post article h2 {
+      margin-bottom: 1rem;
+    }
+    .post article h2:not(#about-me) {
+      clear: both;
+      border-top: 1px solid var(--global-divider-color);
+      padding-top: 1.75rem;
+      margin-top: 2.5rem;
+    }
+  </style>
+
+  {% assign banner_file = page.banner_image | strip %}
+  <header
+    class="home-banner{% if banner_file == '' %} home-banner--placeholder{% endif %}"
+    {% if banner_file != '' %}
+      style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('{{ 'assets/img/' | append: banner_file | relative_url }}');"
+    {% endif %}
+  >
+    <div class="container home-banner__inner">
+      <h1 class="post-title">
+        {% if site.title == 'blank' %}
+          <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
+          {{ site.last_name }}
+        {% else %}
+          {{ site.title }}
+        {% endif %}
+      </h1>
+      <p class="desc">{{ page.subtitle }}</p>
+    </div>
   </header>
 
   <article>
+    {% comment %}
+      Site override: the bio and photo form their own section, titled by page.about_heading in about.md.
+      It sits above the floated photo so the photo belongs to the section.
+    {% endcomment %}
+    {% if page.about_heading %}
+      <h2 id="about-me">{{ page.about_heading }}</h2>
+    {% endif %}
     {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
+      <div
+        class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}"
+        {% if page.profile.width %}
+          style="--profile-width: {{ page.profile.width }}"
+        {% endif %}
+      >
         {% if page.profile.image %}
           {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
           {% if page.profile.image_circular %}
@@ -25,7 +303,7 @@ layout: default
             {% assign profile_image_class = 'img-fluid z-depth-1
       rounded' %}
           {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
+          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.25}}px, (min-width: 576px)
       30vw, 95vw"{% endcapture %}
           {%
             include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
@@ -113,3 +391,8 @@ layout: default
     {% endif %}
   </article>
 </div>
+{% if site.data.favourites %}
+  {% comment %} Favourites physics box (_includes/favourites_box.liquid): Matter.js, kept in the repo, then the box's script. {% endcomment %}
+  <script defer src="{{ '/assets/js/matter.min.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/favourites.js' | relative_url }}"></script>
+{% endif %}
