@@ -22,6 +22,6 @@
 
 - title: "DG method with adaptive mesh refinement for time-domain Maxwell's equations"
   description: A MATLAB implementation of the discontinuous Galerkin method and quad-tree based adaptive mesh refinement for solving time-domain 2D Maxwell's equations with uni-axial perfectly matched layer boundary conditions.
-  video: ernie_animation.mp4
+  video: dg-maxwell-amr-L7.mp4
   video_loop: true
 

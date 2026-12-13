@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-banner_image: # picture behind the name: a file in assets/img/, 2400x800 px JPG under ~400 KB; empty shows a placeholder gradient
+banner_image: #dg-maxwell-banner-L7.jpg
 subtitle: PhD candidate in applied mathematics | adjoint methods and sensitivity analysis, from ODEs to large-scale inverse problems
 
 about_heading: about me # title of the first section (bio and photo)
