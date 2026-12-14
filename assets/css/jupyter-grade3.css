@@ -129,16 +129,6 @@ div#notebook {
   background-color: #ffffff;
 }
 
-#header .header-bar {
-  background: #ffffff;
-  background-color: #ffffff;
-}
-
-body > #header .header-bar {
-  width: 100%;
-  background: #ffffff;
-}
-
 .navbar {
   border: none;
 }
@@ -219,6 +209,13 @@ body > #header .header-bar {
   background: #d4d4d4;
   border-color: #d4d4d4;
   transition: 200ms ease;
+}
+
+.dropdown-menu .divider {
+  height: 1px;
+  margin: 0px 0px;
+  overflow: hidden;
+  background-color: rgba(180, 180, 180, 0.3);
 }
 
 .dropdown-menu > .disabled > a,
@@ -445,8 +442,6 @@ h1,
 h2,
 h3,
 h4,
-h5,
-h6,
 pre,
 code,
 form,
