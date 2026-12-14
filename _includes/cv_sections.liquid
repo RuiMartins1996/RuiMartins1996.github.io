@@ -1,0 +1,39 @@
+{%- comment -%}
+  Draws the CV page's sections from _data/academic_cv.yml: a lowercase heading per section (with the
+  same divider as the home page, styled in _layouts/cv_page.liquid), then its entries, each with a
+  title, the dates on the right, the place, and optional detail lines. The publications section lists
+  Rui's entries from _bibliography/papers.bib (author query, so the template's sample entries stay
+  hidden) and any papers in preparation.
+{%- endcomment -%}
+{% for section in site.data.academic_cv.sections %}
+  <h2 id="{{ section.title | slugify }}">{{ section.title }}</h2>
+  {% if section.bibliography %}
+    <div class="publications">
+      {% bibliography --group_by none --query @*[author~=Martins]* %}
+    </div>
+    {% if section.in_preparation %}
+      <p class="cv-subhead">In preparation</p>
+      <ul class="cv-prep">
+        {% for paper in section.in_preparation %}
+          <li>{{ paper | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endif %}
+  {% if section.entries %}
+    <ul class="cv-entries">
+      {% for entry in section.entries %}
+        <li class="cv-entry">
+          <div class="cv-entry__head">
+            <span class="cv-entry__title">{{ entry.title | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
+            {% if entry.dates %}<span class="cv-entry__dates">{{ entry.dates }}</span>{% endif %}
+          </div>
+          {% if entry.place %}<div class="cv-entry__place">{{ entry.place }}</div>{% endif %}
+          {% for line in entry.details %}
+            <div class="cv-entry__detail">{{ line | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div>
+          {% endfor %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endfor %}

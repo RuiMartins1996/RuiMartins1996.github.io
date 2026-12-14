@@ -1,0 +1,126 @@
+# Entries of the CV page (/cv/), rendered by _includes/cv_sections.liquid in this order.
+# (The template's own sample CV, _data/cv.yml, is not used.)
+#
+# Each section has a title (lowercase, like the home page's headings) and entries. Each entry:
+#   title:    what it is (Markdown allowed, e.g. *italics* for a talk title)
+#   place:    where (institution, event, city)
+#   dates:    shown on the right, e.g. "2022 – 2027" or "2025"
+#   details:  optional list of short lines shown beneath (Markdown allowed)
+# Put names or text containing ": " or " #" in quotes.
+# The publications section is special: `bibliography: true` lists Rui's entries from
+# _bibliography/papers.bib, and `in_preparation` lists papers that aren't out yet.
+# Keep phone numbers and home addresses out of this file: everything here is public.
+
+sections:
+  - title: education
+    entries:
+      - title: PhD in Applied Mathematics
+        place: University of Aveiro, Department of Mathematics
+        dates: 2022 – 2027
+        details:
+          - Sensitivity analysis of ODEs and inverse problems in Electrical Impedance Tomography.
+          - Expected completion January 2027.
+      - title: Master's in Physics
+        place: University of Aveiro, Department of Physics
+        dates: 2017 – 2021
+        details:
+          - "Dissertation: *Discontinuous Galerkin method with adaptive mesh refinement for time-domain electromagnetic problems*."
+          - Overall grade 18/20.
+      - title: Bachelor's in Physics
+        place: University of Aveiro, Department of Physics
+        dates: 2014 – 2017
+        details:
+          - "Project: *Notes on the Kitaev – tight-binding correspondence*."
+          - Overall grade 18/20.
+
+  - title: research experience
+    entries:
+      - title: Research stay
+        place: Inria Côte d'Azur, Sophia Antipolis (FACTAS team)
+        dates: "2025"
+        details:
+          - "Project *A MATLAB toolbox for forward and inverse modelling in magnetic detection electrical impedance tomography*"
+      - title: Research assistant
+        place: CIDMA, University of Aveiro, Department of Mathematics
+        dates: 2021 – 2022
+        details:
+          - "Project *Inverse Problems in Health Sciences*"
+      - title: Research assistant
+        place: Instituto Superior Técnico, Lisbon, Department of Physics
+        dates: 2017 – 2018
+        details:
+          - "Project *Modelling quantum turbulent systems with the Gross–Pitaevskii equation*"
+
+  - title: publications
+    bibliography: true
+    in_preparation:
+      - "Martins, R. et al. *Efficient Calculation of the Magnetic Detection Electrical Impedance Tomography Jacobian Matrix*."
+
+  - title: talks
+    entries:
+      - title: "*An open-source EIDORS extension for magnetic detection electrical impedance tomography*"
+        place: Research Summit 2026, University of Aveiro
+        dates: "2026"
+      - title: "*A MATLAB toolbox for magnetic detection electrical impedance tomography*"
+        place: ICMASC'2026, ISEP, Porto
+        dates: "2026"
+      - title: "*An introduction to magnetic detection electrical impedance tomography*"
+        place: Inria FACTAS team seminar, Sophia Antipolis
+        dates: "2025"
+      - title: "*On using automatic differentiation to accelerate Jacobian-vector products in EIT*"
+        place: UCL EIT group meeting, University College London
+        dates: "2024"
+      - title: "*A C++ implementation of discrete adjoint sensitivity analysis for systems of ODEs*"
+        place: 3rd Annual Meeting of DMat-UA PhD Students, University of Aveiro
+        dates: "2024"
+      - title: "*Discontinuous Galerkin methods for first-order hyperbolic equations*"
+        place: Workshop on Applications of Complex Analysis, University of Aveiro
+        dates: "2022"
+
+  - title: workshops, schools and study groups
+    entries:
+      - title: European Study Group with Industry
+        place: Centre de Recerca Matemàtica, Barcelona
+        dates: "2025"
+        details:
+          - A week-long study group in a team of four, with engineers from CETAQUA (Centro Tecnológico del Agua). We formulated and solved a constrained nonlinear optimization problem for a water distribution network and delivered a report and a working prototype at the end of the week.
+      - title: EuroCC2 workshop on high-performance computing
+        place: HPCvLAB@UA, University of Aveiro
+        dates: "2024"
+      - title: Summer school on computational methods for fluid mechanics
+        place: PhD programme in Mathematics, University of Coimbra
+        dates: "2023"
+        details:
+          - Mini-course on computational methods for fluid mechanics with FEniCS.
+
+  - title: teaching
+    entries:
+      - title: Private tutoring
+        place: ASFormação, Aveiro
+        dates: 2026 – present
+        details:
+          - Undergraduate calculus and linear algebra.
+      - title: Calculus II
+        place: Department of Mathematics, University of Aveiro
+        dates: "2022"
+        details:
+          - First-year undergraduate course; responsible for the full course content, lectures and exercise classes.
+      - title: Peer teaching
+        place: Department of Physics, University of Aveiro
+        dates: 2021 – 2022
+        details:
+          - Weekly tutoring sessions in first-year classical mechanics, set up by the department.
+      - title: Private tutoring
+        place: Aveiro
+        dates: 2019 – 2023
+        details:
+          - Weekly sessions for high-school and undergraduate students in mathematics, linear algebra and electromagnetism.
+
+  - title: awards
+    entries:
+      - title: Best grade in the Physics Master's
+        place: University of Aveiro
+        dates: "2021"
+      - title: Best grade in the Physics Bachelor's
+        place: University of Aveiro
+        dates: "2017"

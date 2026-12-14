@@ -238,7 +238,6 @@ exclude:
   # switched off here, not deleted. Remove a line to bring that page or collection back.
   - _pages/blog.md
   - _pages/books.md
-  - _pages/cv.md
   - _pages/dropdown.md
   - _pages/news.md
   - _pages/plugins.md
@@ -363,8 +362,8 @@ display_categories: [] # these categories will be displayed on the front page of
 # -----------------------------------------------------------------------------
 
 scholar:
-  last_name: [Einstein]
-  first_name: [Albert, A.]
+  last_name: [Martins]
+  first_name: [Rui, R.]
 
   style: apa
   locale: en

@@ -8,11 +8,26 @@
 #           128x128 px; it's cropped to a circle and shown about 64 px across. Without it, the ball is a
 #           dashed circle with the name's initials.
 
+# Movies
 - name: The Thing (1982)
   image: the_thing.png
 
+- name: Evil Dead (2013)
+  image: evil_dead.png
+
+- name: Hokum (2026)
+  image: hokum.png
+
+# Music
 - name: Led Zeppelin
   image: led_zep.png
 
+- name: The Black Keys
+  image: black_keys.png
+
+# Games
 - name: Slay the Spire
   image: sts2_merchant.png
+
+- name: Songs of Syx
+  image: songs_of_syx.png

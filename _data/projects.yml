@@ -18,6 +18,8 @@
 
 - title: "VectorizedAdjoint: ODE sensitivity analysis in C++"
   description: A C++ library for discrete adjoint sensitivity analysis of ODE systems solved with explicit adaptive Runge-Kutta methods. It combines automatic adjoint differentiation with SIMD vectorization to speed up the computation. Published in Applied Mathematics and Computation (2026).
+  video: racing_line.mp4
+  video_loop: true
   url: https://github.com/RuiMartins1996/VectorizedAdjoint
 
 - title: "DG method with adaptive mesh refinement for time-domain Maxwell's equations"
