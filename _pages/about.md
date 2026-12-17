@@ -3,7 +3,7 @@ layout: about
 title: about
 permalink: /
 banner_image: #dg-maxwell-banner-L7.jpg
-subtitle: PhD candidate in applied mathematics | adjoint methods and sensitivity analysis, from ODEs to large-scale inverse problems
+subtitle: "PhD candidate in applied mathematics | numerical software for PDEs: finite elements, adjoint methods, inverse problems"
 
 about_heading: about me # title of the first section (bio and photo)
 
@@ -34,9 +34,9 @@ announcements:
 ---
 
 <!-- Replace this paragraph with a short bio: who you are, what you work on, and what you're interested in. -->
-I'm a Physics MSc and a PhD candidate in applied mathematics, focusing on sensitivity analysis of differential equations and PDE-constrained optimization applied to inverse problems, in specific Electrical Impedance Tomography.
+I'm a Physics MSc and a PhD candidate in applied mathematics at the University of Aveiro. I write numerical software for differential equations: finite element and discontinuous Galerkin solvers, adjoint sensitivity analysis, and PDE-constrained optimization for inverse problems, specifically Electrical Impedance Tomography.
 
-I'm interested in numerical methods for differential equations and numerical nonlinear optimization.
+**I'm looking for a role in numerical simulation and scientific software, in industry or as a postdoc, starting in February 2027**, developing finite element solvers or, more broadly, numerical methods for differential equations. I can work on-site in Portugal or remotely.
 
 My personal interests are video games, horror movies and playing the guitar, in no particular order.
 

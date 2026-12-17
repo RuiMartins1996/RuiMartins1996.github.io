@@ -9,11 +9,11 @@ last_name: Martins
 contact_note: >
   Feel free to reach out through any of the links above.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Personal website of Rui Martins.
+  Rui Martins: numerical software for PDEs (finite elements, adjoint methods, inverse problems) in C++ and MATLAB. PhD candidate in applied mathematics, University of Aveiro.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
-keywords: Rui Martins, personal website # add your own keywords or leave empty
+keywords: Rui Martins, finite element, numerical methods, scientific computing, adjoint, inverse problems, EIT, C++, MATLAB # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: 💻 # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 apple_touch_icon: # image name in /assets/img/ (or a rooted path / absolute URL) used for iOS home-screen bookmarks; needs a real 180x180 PNG, since Safari ignores the emoji favicon above. Left empty, iOS falls back to a screenshot of the page.
@@ -220,6 +220,7 @@ kramdown:
 include: ["_pages"]
 exclude:
   - AGENTS.md
+  - assets/video/pexels-engin-akyurt-6069112-960x540-30fps.mp4 # template stock video, not used
   - al-folio-upgrade-report.md
   - bin/
   - CLAUDE.md

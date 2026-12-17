@@ -11,13 +11,13 @@
 # With neither image nor video, the row shows a placeholder box.
 
 - title: Magnetic detection EIT solver
-  description: An open-source implementation of magnetic detection electrical impedance tomography (mdEIT), built as an extension to EIDORS, the standard EIT toolbox. It computes the mdEIT sensitivity matrix efficiently with the adjoint method, which makes large-scale problems practical.
+  description: An open-source implementation of magnetic detection electrical impedance tomography (mdEIT), built as an extension to EIDORS, the standard EIT toolbox. It computes the mdEIT sensitivity matrix efficiently with the adjoint method, so it handles problems as large as EIDORS does for conventional EIT, with similar run times.
   video: ernie_animation.mp4
   video_loop: true
   url: https://github.com/RuiMartins1996/MDEIT-using-Matlab
 
 - title: "VectorizedAdjoint: ODE sensitivity analysis in C++"
-  description: A C++ library for discrete adjoint sensitivity analysis of ODE systems solved with explicit adaptive Runge-Kutta methods. It combines automatic adjoint differentiation with SIMD vectorization to speed up the computation. Published in Applied Mathematics and Computation (2026).
+  description: "A C++ library for discrete adjoint sensitivity analysis of ODE systems solved with explicit adaptive Runge–Kutta methods. It combines automatic adjoint differentiation with SIMD vectorization, and computes sensitivities about 10× faster than FATODE and 2× faster than PETSc TSAdjoint on systems of around 200 ODEs. Published in Applied Mathematics and Computation (2026). The clip shows an illustrative racing-line problem adapted from Kapania, Subosits and Gerdes: one adjoint solve gives the gradient with respect to all 100 parameters of the line, and L-BFGS uses it to cut the predicted segment time from 42.2 s to 35.6 s."
   video: racing_line.mp4
   video_loop: true
   url: https://github.com/RuiMartins1996/VectorizedAdjoint
